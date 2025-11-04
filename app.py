@@ -18,23 +18,39 @@ st.set_page_config(
 st.markdown(
     """
 <style>
-    /* Fuente Apple-like */
+    /* --- Fuente (Tu CSS) --- */
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
     
     html, body, [class*="css"] {
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
     
-    /* Sidebar más elegante */
+    /* --- Sidebar Desktop (Tu CSS) --- */
     [data-testid="stSidebar"] {
         background: linear-gradient(180deg, #1a1d29 0%, #2d3748 100%);
     }
     
-    [data-testid="stSidebar"] .css-1d391kg {
+    [data-testid="stSidebar"] .css-1d391kg { /* Texto de la sidebar desktop */
         color: #ffffff;
     }
+
+    /* --- FIX: Sidebar Móvil (Responsive) --- */
+    /* Fondo oscuro para la sidebar móvil (para coincidir con tu estilo) */
+    div[data-testid="stSidebarUserContent"] {
+        background: linear-gradient(180deg, #1a1d29 0%, #2d3748 100%) !important; 
+    }
     
-    /* Botones modernos */
+    /* Texto blanco para todo en la sidebar móvil */
+    [data-testid="stSidebarUserContent"] p,
+    [data-testid="stSidebarUserContent"] label,
+    [data-testid="stSidebarUserContent"] .stRadio,
+    [data-testid="stSidebarUserContent"] h1,
+    [data-testid="stSidebarUserContent"] h2,
+    [data-testid="stSidebarUserContent"] h3 {
+        color: #ffffff !important; /* ¡Forzar texto blanco en móvil! */
+    }
+    
+    /* --- Botones Modernos (Tu CSS) --- */
     .stButton>button {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         color: white;
@@ -52,17 +68,18 @@ st.markdown(
         box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
     }
     
-    /* Tabs modernos */
+    /* --- Tabs Modernos (Tu CSS) --- */
     .stTabs [data-baseweb="tab-list"] {
         gap: 8px;
         background-color: transparent;
     }
     
     .stTabs [data-baseweb="tab"] {
-        background-color: #f7fafc;
+        background-color: #f7fafc; /* Fondo tab inactiva */
         border-radius: 8px;
         padding: 12px 24px;
         font-weight: 500;
+        color: #2d3748 !important; /* Texto tab inactiva */
         border: 2px solid transparent;
         transition: all 0.3s ease;
     }
@@ -78,21 +95,13 @@ st.markdown(
         border-color: transparent;
     }
     
-    /* Métricas mejoradas */
+    /* --- Métricas (Tu CSS) --- */
     [data-testid="stMetricValue"] {
         font-size: 32px;
         font-weight: 700;
     }
     
-    /* Cards con sombra */
-    .css-1r6slb0 {
-        background: white;
-        padding: 24px;
-        border-radius: 16px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-    
-    /* Headers más elegantes */
+    /* --- Headers (Tu CSS) --- */
     h1 {
         font-weight: 700;
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -106,7 +115,7 @@ st.markdown(
         color: #2d3748;
     }
     
-    /* Info boxes modernos */
+    /* --- Info boxes (Tu CSS) --- */
     .stAlert {
         border-radius: 12px;
         border-left: 4px solid #667eea;
